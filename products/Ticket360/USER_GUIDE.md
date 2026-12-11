@@ -104,12 +104,16 @@ Opening a new browser tab auto-launches your customized **Jira Mission Control**
 - **Popup Offline Ticket & Filter Search**: Perform single ticket searches and advanced JQL/filter searches in offline mode. If network connectivity drops or Jira is unreachable, Popup search queries local `TicketCache` snapshots seamlessly, rendering cached ticket details, result tables, and pivot charts with `[Offline Cached]` badges.
 - **Direct Dashboard Navigation & Direct Jira Tab/Window Launcher**: Launch your full executive dashboard anytime by clicking the Dashboard icon button (`📊`) in the Popup header or search tabs. In both the Popup header (`#ticketTitle`) and Dashboard ticket detail right panel, clicking a ticket ID opens a new browser tab or dedicated window navigating directly to your configured Jira ticket URL (e.g. `https://jira.yourcompany.com/browse/PROJ-123`).
 - **Right-Click Context Menu & Keyboard Shortcut (`Ctrl+Shift+K`) Search**: Highlight any text, ticket key (e.g. `BANSUP-182`), filter ID, or JQL query on any web page and right-click to select **Get 360 View** or press **Ctrl+Shift+K** (or Mac **Command+Shift+K**). The extension extracts your highlighted text and launches Ticket360 in your preferred launch mode (Compact Popup or Dashboard Tab as configured in Options ➔ Global Preferences). The target view automatically loads the query, populates the search bar, executes the 360° search, and opens the ticket detail drawer or JQL search matrix directly over your workspace.
+  - *Linux*: On Linux the default shortcut is **Alt+Shift+K** (`Ctrl+Shift+K` is reserved by Firefox for the Web Console and by some desktop environments).
   - *Customizing Shortcuts*: You can customize the shortcut key anytime in your browser settings (Chrome/Edge: `chrome://extensions/shortcuts`, Firefox: `about:addons` ➔ gear icon ➔ Manage Extension Shortcuts).
 
 ### 2. Instant JQL-to-Pivot Matrix & Workload Heatmap
 Analyze complex workload distributions in 1 click:
 - **Drag-and-Drop JQL Pivot Analysis**: Drag and drop row $\times$ column fields (Assignee, Status, Priority, Issue Type, Project) to build custom 2D pivot heatmaps.
 - **1-Click Cell Drill-Down Modals with Type-Aware Column Sorting**: Click any matrix cell or total to open a paginated issue table filtered by row and column fields. Click any column header to sort rows dynamically by Jira key, integer/number, date/timestamp, or text string.
+- **Frozen Totals**: The header row, Total row and Total column of a dashboard pivot widget stay visible while you scroll.
+- **Group By in Drill-Downs**: Choose a field under **Group by** to split the table into collapsible groups with group totals and an overall total. Totals follow your filters. A date or date-time field groups by calendar day (the time is ignored), labelled like `2 days ago (Dec 1, 2026)`, newest day first.
+- **Date Rows, Columns & Chart Segments**: Pivot widgets, the search drawer pivot and charts that use a date field group by calendar day the same way.
 
 ### 3. Granular Field-Level History Timeline
 Audit field changes and identify bottlenecks:
@@ -120,16 +124,36 @@ Audit field changes and identify bottlenecks:
 Track daily sprint momentum over time:
 - Click any KPI card on your dashboard to open the SVG Trend Line graph.
 - Toggle filter pills (`7 Days`, `15 Days`, `30 Days`, `60 Days`) to inspect daily velocity trends and net daily deltas.
+- Chart, pivot, list and KPI widgets all record a snapshot on each live fetch (up to 1,000 issues for chart, pivot and list widgets, 5,000 for KPI). Opening the report refreshes today's count.
+- The report counts resolved tickets even when the widget hides them (**Include resolved / closed tickets** off). Days recorded before this change keep their old numbers.
+- Click a date in the **Historical Daily Snapshot Log** to see which tickets changed status that day: from, to, who and when. This is read from Jira, so you need to be online. It covers tickets that match the widget's query now (the first 200 that changed around that date), so a ticket that has since left the query is not listed.
+- Click an **Open**, **In Progress**, **Resolved** or **Total** count to list those tickets with their status at the end of that day, their current status and full status history. Because snapshots save counts only, the list is rebuilt from Jira and shows both numbers when they differ. Up to 200 tickets are listed.
+- Details open in a panel on the right of the report, so the chart and log stay in view.
+- Each ticket in the panel shows its **age** (created until now), how long it has been **in its current status**, and how long it stayed in each previous status. These are calendar time, including nights and weekends.
+- The panel shows counts at the top: tickets and changes, split by status or by move.
+- **Copy All** copies the whole list, and the copy icon on a ticket copies that ticket's status history. Both paste as a table with a title, context and footer into email, Teams, Word or Excel.
 
 ### 5. Executive HTML Copy & Share
 Share formatted status reports in under 5 seconds:
 - Click **Copy as HTML** on any Ticket Overview, Linked Tickets table, Field History, JQL search result, pivot analysis table, or drill-down modal window in either the Popup or Dashboard.
 - All HTML exports feature a high-contrast light slate theme (`#f1f5f9` title banner, `#ffffff` query/summary subtitle, `#e2e8f0` column headers, and sharp dark `#0f172a` text with `#0284c7` underlined links).
 - Paste directly into Outlook emails, Word documents, Teams, Slack, or Excel with executive table formatting and readable text contrast intact—never hidden by black font on dark backgrounds.
+- In drill-down windows, **Copy Filtered** copies every row matching your filters across all pages, and **Copy All** copies the whole data set.
+- The copy button on a pivot widget pastes one table with the widget title, query, headers, totals, issue count and generated time.
 
 ### 6. Ultimate Workspace Customization & Column Selection
 Tailor every card to your workflow:
-- **Custom Column Selector**: Click **Configure Fields** on any widget toolbar to select and reorder visible columns.
+- **Universal Issue Key Display & Shift+Click Jira Launch**: Whenever you view ticket lists in widgets (Ticket List, Tracked Tickets, Recent Searches) or drill down into issues from any widget modal (KPI counter cards, pie/bar charts, pivot heatmaps), the **Issue Key** (`PROJ-123`) is prominently displayed as the leading column with 1-click pinning:
+  - **Normal Click**: Opens the ticket's full 360° details and history in the side drawer.
+  - **Shift + Click**: Opens the ticket directly in Jira in a new browser tab (similar to pressing `Shift + Enter` in the ticket search box). Hovering over any issue key displays a tooltip reminder (`Click for 360° view (Shift+Click to open in Jira)`).
+- **Custom Column Selector**: Click **Configure Fields** on any widget toolbar or modal header to select, filter, and reorder visible columns.
+- **Rearrange Widgets on the Dashboard**: Drag a widget by the grip icon next to its title and drop it on another widget, or use the left and right arrows in its header. The order is saved and also shows in Options.
+- **One Field Selection Everywhere**: Changes to your selected fields apply to open dashboards, drill-downs and Options widget editors without a reload. A custom field you remove is hidden from widget and drill-down columns and cleared from the Pivot designer. Jira system fields remain available as columns. A pivot or chart widget already built on a removed field keeps it until you change it.
+- **Comprehensive Field Hydration & Widget Sync**: Whenever you sync or refresh a widget, or drill down into issues via table cells or charts, Ticket360 fetches all essential standard and custom fields (including Reporter, Created date, Updated date, Status, Priority, Project, and Assignee). If older cached data was missing values for selected columns, the modal automatically hydrates the latest values directly from Jira.
+- **Field Configuration in Options**: In Options ➔ **Field Selection & Custom Fields**, **Issue Key** is listed in both Available and Selected Fields. In Dashboard Configuration, every widget allows selecting and configuring drill-down display fields with full Issue Key support.
+- **Even Grid Layout**: Cards in the same row share one height. The standard height is 440px and long content scrolls inside the card. KPI-only rows stay short. If a row would leave empty columns, its last card widens to fill them without changing your saved settings.
+- **Widget Height Options**: Compact (220px), Medium (340px), Tall (500px) and Extra Tall (560px) set a row's height; a smaller card next to a taller one stretches to match.
+- **Inline JQL Editing**: Click the code (`</>`) button on a JQL widget to edit its query, then **Save & Refresh** or **Reset**. Existing trend history is kept.
 - **Tabbed Configuration Cards**: Configure widgets cleanly using tabbed settings cards (`Basic`, `Data Source`, `Visualization`, `Columns & Sort`, `Matrix`, `Drill-Down Fields`).
 
 ### 7. Seamless Obsidian Dark & Solar Light Themes
@@ -140,8 +164,8 @@ Toggle visual themes with 1-click:
 
 ### 8. Smart Date Display Across All Date & Time Fields
 Read relative ticket ages effortlessly:
-- Date and time fields display relative age badges (e.g. `just now`, `15 mins`, `2 hrs`, `1 day`, `3 mos`).
-- Hover over any badge to see the exact full timestamp tooltip.
+- Date and time fields in drill-downs and drawers display relative values (e.g. `just now`, `15 mins`, `2 hrs`, `1 day`, `3 mos`). Hover over a badge to see the exact timestamp.
+- Ticket List widgets show the relative value (e.g. `2 hrs ago`, `yesterday`) with the actual date or date and time under it. Fields without a time use calendar days.
 
 ### 9. Work Unstoppable: Full Offline Review
 Stay productive anywhere:
@@ -169,6 +193,17 @@ Explore every feature step-by-step with zero guessing:
 
 ---
 
+### 12. Teams: Report by Team Instead of Assignee
+Open **Options ➔ Configs ➔ Teams** to manage teams on one screen: pick a team on the left, then hover a person in the search list and click **Add** (or tick several and *Add selected*). A person is in only one team; people in another team show a badge and a **Move here** button. Add an optional **team email** (owner or mailing list) under the team name; it appears under the team name in team pivots and the trend Team table, and as a mailto link in copies. Use **Export / Import / Template** at the bottom of the team list to share teams as JSON (format: `{"format":"ticket360-teams","version":1,"teams":[{"name":"Platform","email":"team@example.com","members":[{"identifier":"ann@example.com","name":"Ann"}]}]}`); import offers Merge or Replace all. The people list is an assignee directory that grows as tickets are fetched, so it includes assignees of past tickets too. Tickets whose assignee is in no team show as **No Team**. Once a team exists, **Team** appears as a field: choose it in a chart's *Aggregate By*, a pivot's rows or columns, as a drill-down column, in *Group by*, or in a Ticket List. The trend report has a **Status / Team** switch to see open, in progress and resolved counts per team; click a count to see those tickets and their history, or copy the table. Every pivot widget has a **Team** button in its header that shows rows by team instead of the row field.
+
+### 13. Ticket Age (SLA) Plot
+Add the **Ticket Age (SLA)** widget, then set its JQL and SLA threshold in days. It plots active (To Do and In Progress) tickets by age; tick **Include resolved / closed tickets** to plot all tickets, where resolved ones (squares) show time from creation to Done. Use the copy button to paste the data as a table. Red points are over the SLA. Click a point to see who owned the ticket longest and which status took the longest.
+
+### 14. Archive, Export and Import a Widget
+In **Options ➔ Dashboard**, each widget card has **Archive**, **Export** and **Import** buttons next to Delete. Archive hides the widget but keeps its data; restore it from *Archived Widgets*. Delete removes the widget and its data for good (you are asked to confirm). Export saves one widget's configuration and data to a JSON file; use **Import Widget** to add it back as a new widget.
+
+---
+
 ## ❓ Frequently Asked Questions (FAQ)
 
 ### Q1. How do I pin a ticket to my Dashboard from the Popup?
@@ -187,7 +222,7 @@ Go to **Options ➔ Jira Setup**, enter your Jira Domain URL, Email, and API Tok
 Click the sun/moon icon button in the top right header of the Dashboard, Options page, or Popup toolbar. Your theme selection syncs instantly across all open extension windows.
 
 ### Q5. How does Smart Date Display work?
-Smart Date Display automatically formats date and datetime fields (Created, Updated, Resolved, Custom Date Fields) into relative age badges like `2 hrs` or `1 day`. Hovering over any badge displays the full exact timestamp in a tooltip.
+Smart Date Display automatically formats date and datetime fields (Created, Updated, Resolved, Custom Date Fields) into relative age badges like `2 hrs` or `1 day`. Hovering over any badge displays the full exact timestamp in a tooltip. Ticket List widgets show both values in the cell.
 
 ### Q6. How do offline cached widgets work?
 When offline, widgets automatically load candidate ticket snapshots stored in your browser's local cache. A database icon badge (`<i class="fas fa-database"></i> Cached`) appears in the card header.
