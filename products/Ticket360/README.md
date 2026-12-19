@@ -10,7 +10,7 @@
 
 <div align="center">
 
-[![Version](https://img.shields.io/badge/version-1.10.0-blue.svg)](https://github.com/sarivoli/ticket360)
+[![Version](https://img.shields.io/badge/version-1.8.0-blue.svg)](https://github.com/sarivoli/ticket360)
 [![Build](https://img.shields.io/badge/Build-0-blue.svg)](https://github.com/sarivoli/ticket360)
 [![Chrome Web Store](https://img.shields.io/badge/Chrome-Available-green.svg)](https://chrome.google.com/webstore)
 [![Firefox Add-ons](https://img.shields.io/badge/Firefox-Available-orange.svg)](https://addons.mozilla.org)
@@ -91,26 +91,6 @@ For a detailed step-by-step walkthrough, real-life use cases, and frequently ask
 
 ## TICKET360 EXTENSION - RELEASE NOTES
 
-### VERSION 1.10.0
-
-**TEAMS, TICKET AGE (SLA) PLOT, WIDGET ARCHIVE & IMPORT/EXPORT:** (full details in [RELEASE_NOTES.md](./RELEASE_NOTES.md))
-
-*   **Teams**: Group assignees into teams and report by team in charts, pivots, drill-downs, Group by, copy as HTML and the trend report.
-*   **Ticket Age (SLA) widget**: Plot active or all tickets against an SLA threshold and click a point for the assignee and status history.
-*   **Widgets**: Archive instead of delete (data is kept), delete warnings, and export or import a single widget with its data.
-*   **Fixes**: Open in Jira uses the Jira Web URL, context menu popup in Firefox, a Linux shortcut (`Alt+Shift+K`), and trimmed JQL in the popup history.
-
-### VERSION 1.9.0
-
-**NEW WIDGET CONTROLS, DATE GROUPING & FIXES:** (full details in [RELEASE_NOTES.md](./RELEASE_NOTES.md))
-
-*   **Dashboard Widgets**: Edit a widget's JQL in place, rearrange widgets by dragging or with header arrows, keep pivot totals frozen while scrolling, get even widget heights in every row, and click a date or count in the trend report to see its tickets and their status history.
-*   **Drill-Down Group By**: Collapsible groups with group and overall totals. Date fields group by calendar day with relative labels.
-*   **Dates & Issue Keys**: Ticket List widgets show relative and actual dates, Issue Key leads every list, and Shift+Click opens a ticket in Jira.
-*   **Copy & Share**: Copy Filtered or Copy All, with relative dates kept next to actual dates.
-*   **Fixes**: Daily trend counts, pivot copy layout, field selection sync, missing field values and stale cached data.
-*   **Changed**: The per-widget Smart Date Display switch has been removed.
-
 ### VERSION 1.8.0
 
 **MAJOR NEW FEATURES, POPUP REDESIGN, GUIDED TOURS & ENGINE ENHANCEMENTS:**
@@ -141,9 +121,21 @@ For a detailed step-by-step walkthrough, real-life use cases, and frequently ask
     *   **1-Click Ticket Pinning**: Pin tickets directly from popup views to sync with the Dashboard Pinned Tickets widget using standard thumbtack icons (`fas fa-thumbtack`).
 
 *   **Ultimate Workspace & Column Customization**:
+    *   **Universal Issue Key Display & Shift+Click Jira Launch**: Issue Key (`key` / `Issue Key`) is permanently guaranteed as the leading interactive column across all widget drill-down modal tables (counters, pie/bar charts, matrix heatmaps, ticket lists) with 1-click pinning. Clicking any ticket issue key opens 360° details in the sidebar, while **Shift+Click** launches the ticket directly into Jira in a new browser tab.
+    *   **Comprehensive Field Selector**: Issue Key is fully available and selectable across Available Fields, Selected Fields, Widget Custom Display Columns, and Widget Drill-Down field configuration editors.
+    *   **Comprehensive Field Fetching & Sync Refresh**: All widgets and drill-down modals fetch and refresh a complete suite of standard and custom fields (including Reporter, Created, Updated, Priority, Status, Project, and Assignee). Triggering a widget sync or opening a drill-down modal automatically hydrates any missing fields directly from Jira.
+    *   **Even Widget Grid**: Cards in a row share one height (standard 440px) and long content scrolls inside the card. Charts scale to the card, and a row's last card widens to fill empty columns.
     *   **Responsive Grid Layouts**: Customize dashboard grid spans (2, 3, or 4 columns) for 4K screens or laptop displays.
     *   **Custom Column Selector**: Pick and reorder visible table columns directly on widget toolbars.
     *   **Tabbed Configuration Cards**: Sleek tabbed configuration cards (`Basic`, `Data Source`, `Visualization`, `Columns & Sort`, `Matrix`, `Drill-Down Fields`) for intuitive customization.
+
+*   **Widget Quality-of-Life Improvements**:
+    *   **Accurate Daily Trends**: Every JQL widget records a daily snapshot on each live fetch, and opening the trend report refreshes today's count.
+    *   **Inline JQL Editing**: Edit a widget's query from its code (`</>`) button, with live validation, Save & Refresh, and Reset.
+    *   **Frozen Pivot Totals**: The Total row and Total column stay visible while a pivot scrolls.
+    *   **Drill-Down Group By**: Group any drill-down table into collapsible sections with group totals and an overall total.
+    *   **Copy Filtered / Copy All**: Copy every filtered row across all pages, or the full data set.
+    *   **Consistent Pivot Copy**: Pivot copies paste as one table with title, query, headers, totals, issue count and generated time.
 
 *   **Seamless Obsidian Dark & Solar Light Themes**:
     *   **Universal Theme System**: 1-click toggle between Obsidian Dark Mode and Solar Light Mode with instant cross-page synchronization across Dashboard, Options, Popup, and Ticket Drawers.
