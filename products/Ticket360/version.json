@@ -1,5 +1,5 @@
 {
-  "version": "1.10.0",
-  "releaseNotes": "Teams and team reporting, Ticket Age (SLA) plot widget, widget archive and per-widget import/export, KPI group-by, field age badges, JQL change log, plus context menu, Linux shortcut and popup history fixes.",
-  "releaseUrl": "https://github.com/sarivoli/common/blob/main/products/Ticket360/releases/v1.10.0/RELEASE_NOTES.md"
+  "version": "1.10.1",
+  "releaseNotes": "Fixes empty JQL results showing all cached tickets, per-query offline cache, demo-mode-only sample data, and cache ticket count and last cached date in Options.",
+  "releaseUrl": "https://github.com/sarivoli/common/blob/main/products/Ticket360/releases/v1.10.1/RELEASE_NOTES.md"
 }
